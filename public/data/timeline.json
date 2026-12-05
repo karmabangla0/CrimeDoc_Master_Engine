@@ -1,0 +1,44 @@
+{
+  "title": "Demo Crime Documentary Test",
+  "totalDurationSeconds": 10,
+  "scenes": [
+    {
+      "id": "Scene_01",
+      "mode": "STYLE_MAP",
+      "startSec": 0,
+      "endSec": 5,
+      "keyword": "রহস্যময় রাতের শুরু",
+      "accentColor": "#D62E1F",
+      "mapSpec": {
+        "fromLat": 22.5726,
+        "fromLng": 88.3639,
+        "fromZoom": 10,
+        "toLat": 22.5726,
+        "toLng": 88.3639,
+        "toZoom": 14,
+        "tiltDeg": 24,
+        "rotateDeg": -5,
+        "pinLabel": "কলকাতা, ২০০৪",
+        "accentColor": "#D62E1F"
+      },
+      "motionSpec": {
+        "type": "Calendar_3D_Flip",
+        "month": "NOV 2004",
+        "day": "14"
+      }
+    },
+    {
+      "id": "Scene_02",
+      "mode": "STYLE_VOX",
+      "startSec": 5,
+      "endSec": 10,
+      "keyword": "গোপন ফাইল উদ্ধার",
+      "accentColor": "#D9A441",
+      "motionSpec": {
+        "type": "Marker_Highlighter_Sweep",
+        "label": "রাত ২টো ১৫ মিনিটে ফোন কল",
+        "color": "#D9A441"
+      }
+    }
+  ]
+}
