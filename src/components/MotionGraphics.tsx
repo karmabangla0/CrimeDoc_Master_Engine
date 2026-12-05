@@ -9,7 +9,10 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { noise2D } from '@remotion/noise';
+import { loadFont } from '@remotion/google-fonts/HindSiliguri';
 import { THEME } from '../config';
+
+const { fontFamily } = loadFont();
 
 export type MotionEffectType =
   | 'Marker_Highlighter_Sweep'
@@ -43,7 +46,7 @@ export const HandheldGrainWrapper: React.FC<{
   const grainOpacity = 0.045 + Math.abs(noise2D('grain', frame * 0.5, 1)) * 0.03;
 
   return (
-    <AbsoluteFill style={{ overflow: 'hidden' }}>
+    <AbsoluteFill style={{ overflow: 'hidden', fontFamily }}>
       <AbsoluteFill
         style={{
           transform: `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px) scale(1.03)`,
@@ -83,11 +86,12 @@ export const MotionGraphicsLayer: React.FC<{ spec?: MotionSpec }> = ({ spec }) =
           left: spec.x ?? 180,
           top: spec.y ?? 420,
           width: spec.width ?? 680,
-          padding: '10px 20px',
-          background: `linear-gradient(90deg, ${accent}CC ${sweep}%, transparent ${sweep}%)`,
+          padding: '12px 24px',
+          background: `linear-gradient(90deg, ${accent}E6 ${sweep}%, transparent ${sweep}%)`,
           color: THEME.inkBlack,
+          fontFamily,
           fontSize: 40,
-          fontWeight: 800,
+          fontWeight: 700,
           borderRadius: 4,
           boxShadow: '0 6px 20px rgba(0,0,0,0.45)',
         }}
@@ -108,6 +112,7 @@ export const MotionGraphicsLayer: React.FC<{ spec?: MotionSpec }> = ({ spec }) =
           padding: '14px 28px',
           backgroundColor: THEME.offWhite,
           color: THEME.inkBlack,
+          fontFamily,
           fontSize: 38,
           fontWeight: 700,
           overflow: 'hidden',
@@ -175,14 +180,15 @@ export const MotionGraphicsLayer: React.FC<{ spec?: MotionSpec }> = ({ spec }) =
           borderTop: `6px solid ${accent}`,
           padding: '20px 36px',
           color: THEME.offWhite,
+          fontFamily,
           boxShadow: '0 14px 36px rgba(0,0,0,0.75)',
         }}
       >
-        <div style={{ fontSize: 64, fontWeight: 800, color: accent }}>
+        <div style={{ fontSize: 64, fontWeight: 700, color: accent }}>
           {current.toLocaleString('en-IN')}
           {spec.suffix || ''}
         </div>
-        {spec.label && <div style={{ fontSize: 26, opacity: 0.9 }}>{spec.label}</div>}
+        {spec.label && <div style={{ fontSize: 28, opacity: 0.95 }}>{spec.label}</div>}
       </div>
     );
   }
@@ -197,6 +203,7 @@ export const MotionGraphicsLayer: React.FC<{ spec?: MotionSpec }> = ({ spec }) =
           top: 110,
           width: 210,
           perspective: 900,
+          fontFamily,
         }}
       >
         <div
@@ -225,7 +232,7 @@ export const MotionGraphicsLayer: React.FC<{ spec?: MotionSpec }> = ({ spec }) =
             style={{
               padding: '22px 0',
               fontSize: 68,
-              fontWeight: 800,
+              fontWeight: 700,
               color: THEME.inkBlack,
               border: `4px solid ${THEME.gold}`,
               margin: 10,
